@@ -359,7 +359,9 @@ def pytest_stale_names(mutation: Mutation, root: pathlib.Path) -> list[str]:
 
 _GO_TEST = re.compile(r"^func (Test\w*)\(", re.M)
 
-_PYTEST_ID = re.compile(r"^(?:FAILED|ERROR) (?P<file>[^\s:]+\.py)(?P<rest>(?:::[^\s\[]+)*)")
+_PYTEST_ID = re.compile(
+    r"^(?:FAILED|ERROR) (?P<file>(?:[A-Za-z]:)?[^:]*\.py)(?P<rest>(?:::[^\s\[]+)*)"
+)
 _PYTEST_DEFINITION = (
     r"^[ \t]*(?:(?:async[ \t]+)?def[ \t]+{name}\b"
     r"|class[ \t]+{name}[ \t]*(?P<bases>\([^)]*\w[^)]*\))?"
