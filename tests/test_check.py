@@ -157,6 +157,18 @@ def test_a_pytest_path_with_a_space_is_still_checked(tmp_path):
     ]
 
 
+def test_a_pytest_id_ends_at_its_file(tmp_path):
+    # An expect may keep pytest's message after the file. The file ends at the
+    # first .py that "::", a space or the end follows, not at a later one.
+    tests = tmp_path / "tests"
+    tests.mkdir()
+    (tests / "test_limits.py").write_text("def test_limit():\n    pass\n", encoding="utf-8")
+    error = _pytest("ERROR tests/test_limits.py - see conftest.py")
+    assert runners.pytest_stale_names(error, tmp_path) == []
+    spaced = _pytest("FAILED tests/test_limits.py::test_limit - assert 'a.py' in names")
+    assert runners.pytest_stale_names(spaced, tmp_path) == []
+
+
 def test_a_test_file_edited_between_checks_is_read_again(tmp_path):
     # Each version of a test file is read once; an edit makes a new version.
     _go_package(tmp_path)
